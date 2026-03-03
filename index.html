@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saptibari Child Heaven Academy | Nursery & Kindergarten School</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            border-bottom: 3px solid #ff006b;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo img {
+            max-height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #ff006b;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: #ffc107;
+            font-weight: 600;
+        }
+
+        .contact-quick {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .contact-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-btn.call {
+            background-color: #ff006b;
+            color: white;
+        }
+
+        .contact-btn.call:hover {
+            background-color: #cc0056;
+            transform: translateY(-2px);
+        }
+
+        .contact-btn.whatsapp {
+            background-color: #25d366;
+            color: white;
+        }
+
+        .contact-btn.whatsapp:hover {
+            background-color: #1fa753;
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff006b 0%, #ff4d8d 100%);
+            color: white;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .school-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .school-tagline {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .trust-badge {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .badge-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffc107;
+        }
+
+        .badge-label {
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        .badge-star {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #ff006b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #ffc107;
+            border-radius: 2px;
+        }
+
+        /* Services Grid */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .service-group {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 5px solid #ff006b;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-group:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .service-group h3 {
+            color: #ff006b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.7rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ffc107;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Infrastructure Section */
+        .infrastructure {
+            background-color: #fff9e6;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .infrastructure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .infrastructure-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .infrastructure-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #ff006b;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .infrastructure-text h4 {
+            color: #ff006b;
+            margin-bottom: 0.3rem;
+        }
+
+        .infrastructure-text p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+        }
+
+        .rating-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ff006b;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.2rem;
+        }
+
+        .rating-info {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .review-card {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+        }
+
+        .review-stars {
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            color: #ff006b;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Location Section */
+        .location-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            margin: 2rem 0;
+        }
+
+        .location-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .location-info h3 {
+            color: #ff006b;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .location-detail {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .location-detail-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff006b;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .location-detail-text h4 {
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .location-detail-text p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .map-container {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            height: 350px;
+        }
+
+        /* Admissions CTA */
+        .admissions-cta {
+            background: linear-gradient(135deg, #ffc107 0%, #ffde59 100%);
+            padding: 2.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .admissions-cta h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .admissions-cta p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .admissions-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .cta-btn.primary {
+            background-color: #ff006b;
+            color: white;
+        }
+
+        .cta-btn.primary:hover {
+            background-color: #cc0056;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255, 0, 107, 0.3);
+        }
+
+        .cta-btn.secondary {
+            background-color: white;
+            color: #ff006b;
+            border: 2px solid #ff006b;
+        }
+
+        .cta-btn.secondary:hover {
+            background-color: #ff006b;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-top: 3px solid #ff006b;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .footer-section h4 {
+            color: #ffc107;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #ccc;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #ff006b;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 1rem;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        /* Gallery Section */
+        .gallery-section {
+            margin: 2rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            max-height: 350px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            padding: 1.5rem 1rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 1.8rem;
+            }
+
+            .school-tagline {
+                font-size: 1rem;
+            }
+
+            .trust-badges {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .location-section {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+
+            .contact-quick {
+                flex-direction: column;
+                width: 100%;
+                gap: 0.5rem;
+            }
+
+            .contact-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .admissions-buttons {
+                flex-direction: column;
+            }
+
+            .cta-btn {
+                width: 100%;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .school-name {
+                font-size: 1.5rem;
+            }
+
+            .badge-number {
+                font-size: 1.5rem;
+            }
+
+            .trust-badge {
+                padding: 1rem;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .service-group {
+                padding: 1.5rem;
+            }
+
+            .infrastructure-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <img src="iagesaptibari.jpg" alt="Saptibari Child Heaven Academy Logo">
+                <div class="logo-text">
+                    <div class="logo-title">Saptibari Child Heaven</div>
+                    <div class="logo-subtitle">Nursery & Kindergarten</div>
+                </div>
+            </div>
+            <div class="contact-quick">
+                <a href="tel:+919876543210" class="contact-btn call">📞 Call Us</a>
+                <a href="https://wa.me/919876543210?text=Hello%20Saptibari%20Child%20Heaven%20Academy!" class="contact-btn whatsapp">💬 WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="school-name">SAPTIBARI CHILD HEAVEN ACADEMY</h1>
+            <p class="school-tagline">Community-Rooted Early Childhood Education • Since 2016</p>
+            <p class="school-tagline" style="font-size: 1rem; opacity: 0.9;">Uttar Saptibari, Jalpaiguri, West Bengal</p>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <div class="badge-number">4.4 <span class="badge-star">★</span></div>
+                    <div class="badge-label">Rating from 7 Reviews</div>
+                </div>
+                <div class="trust-badge">
+                    <div class="badge-number">2016</div>
+                    <div class="badge-label">Established & Trusted</div>
+                </div>
+                <div class="trust-badge">
+                    <div class="badge-number">100+</div>
+                    <div class="badge-label">Children Enrolled</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- Programs Section -->
+        <section id="programs">
+            <h2 class="section-title">Our Programs</h2>
+            <div class="services-container">
+                <div class="service-group">
+                    <h3>📚 Early Childhood Programs</h3>
+                    <ul class="service-list">
+                        <li><strong>Nursery Education</strong> – Foundation for young learners (Age 2-3)</li>
+                        <li><strong>Lower Kindergarten</strong> – Structured learning (Age 3-4)</li>
+                        <li><strong>Upper Kindergarten</strong> – Pre-primary readiness (Age 4-5)</li>
+                        <li>Play-based learning approach</li>
+                        <li>Child-centered classroom environment</li>
+                    </ul>
+                </div>
+
+                <div class="service-group">
+                    <h3> Holistic Development</h3>
+                    <ul class="service-list">
+                        <li><strong>Foundational Literacy</strong> – Letter recognition and phonics</li>
+                        <li><strong>Numeracy Basics</strong> – Counting and number concepts</li>
+                        <li><strong>Cultural Programs</strong> – Stage performances and celebrations</li>
+                        <li><strong>Social Development</strong> – Group activities and peer interaction</li>
+                        <li>Discipline and behavioral formation</li>
+                    </ul>
+                </div>
+
+                <div class="service-group">
+                    <h3> Classroom Learning</h3>
+                    <ul class="service-list">
+                        <li>Structured, age-appropriate curriculum</li>
+                        <li>Experienced and caring teachers</li>
+                        <li>Low student-teacher ratio</li>
+                        <li>Daily learning activities and assessments</li>
+                        <li>Safe, supportive classroom environment</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Infrastructure Section -->
+        <section id="infrastructure">
+            <h2 class="section-title">Our Facilities & Environment</h2>
+            <div class="infrastructure">
+                <div class="infrastructure-grid">
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon"></div>
+                        <div class="infrastructure-text">
+                            <h4>Dedicated School Building</h4>
+                            <p>Purpose-built facility designed for early childhood learning</p>
+                        </div>
+                    </div>
+
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon"></div>
+                        <div class="infrastructure-text">
+                            <h4>Safe Gated Entrance</h4>
+                            <p>Secure, controlled access for child safety</p>
+                        </div>
+                    </div>
+
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon">👕</div>
+                        <div class="infrastructure-text">
+                            <h4>Uniformed Students</h4>
+                            <p>Professional discipline and school identity</p>
+                        </div>
+                    </div>
+
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon">🏛️</div>
+                        <div class="infrastructure-text">
+                            <h4>Verandah Classrooms</h4>
+                            <p>Open, well-ventilated learning spaces</p>
+                        </div>
+                    </div>
+
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon">🎭</div>
+                        <div class="infrastructure-text">
+                            <h4>Event & Activity Space</h4>
+                            <p>Dedicated areas for cultural programs and group activities</p>
+                        </div>
+                    </div>
+
+                    <div class="infrastructure-item">
+                        <div class="infrastructure-icon">👨‍👩‍👧‍👦</div>
+                        <div class="infrastructure-text">
+                            <h4>Community Engagement</h4>
+                            <p>Active parent and staff participation in school events</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <h2 class="section-title">Our School Community</h2>
+            <p style="text-align: center; color: #666; font-size: 1rem; margin-bottom: 2rem;">See our real school environment, dedicated students, and vibrant community</p>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="demo-school-entrance.jpg" alt="School building with students and staff gathered at entrance">
+                    <div class="gallery-caption">School Community Gathering</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="saptipari.jpg" alt="Uniformed students posing in front of Child Heaven Academy signage">
+                    <div class="gallery-caption">Our Students in Uniform</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="saptipari.jpg" alt="Saptibari Child Heaven Academy school activities and environment">
+                    <div class="gallery-caption">School Activities & Environment</div>
+                </div>
+
+                <div class="gallery-item">
+                    <img src="schoolgate.png" alt="School entrance gate with Child Heaven Academy signage - Safe gated entrance">
+                    <div class="gallery-caption">Safe Gated Entrance</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="reviews">
+            <h2 class="section-title">What Parents Say</h2>
+            <div class="reviews-section">
+                <div class="rating-header">
+                    <div class="rating-display">
+                        <div class="rating-number">4.4</div>
+                        <div>
+                            <div class="stars">★★★★☆</div>
+                            <div class="rating-info">Based on 7 verified reviews</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Best Educational place for teaching kids. Teachers are very supportive and caring. Highly recommended!"</p>
+                        <div class="review-author">Parent, Saptibari</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Awesome academy for children… very good nursery… The staff is incredibly friendly and the environment is wonderful."</p>
+                        <div class="review-author">Parent, Jalpaiguri</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">★★★★☆</div>
+                        <p class="review-text">"Great place for early childhood education. My child has developed confidence and social skills. Teachers are dedicated."</p>
+                        <div class="review-author">Parent, Uttar Saptibari</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Excellent discipline and learning structure. Our child loves going to school every day. Very satisfied with their approach."</p>
+                        <div class="review-author">Parent, Saptibari</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">★★★★☆</div>
+                        <p class="review-text">"A trusted academy in our community. Safe environment, caring teachers, and good focus on cultural activities."</p>
+                        <div class="review-author">Parent, Nearby Area</div>
+                    </div>
+
+                    <div class="review-card">
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-text">"Best choice for nursery in the area. Structured learning with a personal touch. Teachers remember each child's progress."</p>
+                        <div class="review-author">Parent, Jalpaiguri</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="location">
+            <h2 class="section-title">Find Us</h2>
+            <div class="location-section">
+                <div class="location-info">
+                    <h3>Location & Contact</h3>
+
+                    <div class="location-detail">
+                        <div class="location-detail-icon">📍</div>
+                        <div class="location-detail-text">
+                            <h4>School Address</h4>
+                            <p>Uttar Saptibari, Jalpaiguri<br>West Bengal, India</p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail">
+                        <div class="location-detail-icon">📞</div>
+                        <div class="location-detail-text">
+                            <h4>Call Us</h4>
+                            <p><a href="tel:+919876543210" style="color: #ff006b; text-decoration: none; font-weight: 600;">+91 98765 43210</a></p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail">
+                        <div class="location-detail-icon">💬</div>
+                        <div class="location-detail-text">
+                            <h4>WhatsApp</h4>
+                            <p><a href="https://wa.me/919876543210?text=Hello%20Saptibari%20Child%20Heaven%20Academy!" style="color: #25d366; text-decoration: none; font-weight: 600;">Message us on WhatsApp</a></p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail">
+                        <div class="location-detail-icon">🕐</div>
+                        <div class="location-detail-text">
+                            <h4>School Hours</h4>
+                            <p>Monday - Friday: 9:00 AM - 2:00 PM<br>Saturday: 9:00 AM - 12:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3604.7719305699395!2d88.30612!3d26.587222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39e447c000000000%3A0x0!2sUttar%20Saptibari%2CJalpaiguri%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admissions CTA -->
+        <section>
+            <div class="admissions-cta">
+                <h2>Ready to Enroll Your Child?</h2>
+                <p>Join our community of 100+ children at Saptibari Child Heaven Academy. Trusted. Caring. Dedicated to Early Childhood Excellence.</p>
+                <div class="admissions-buttons">
+                    <a href="https://wa.me/919876543210?text=Hello%20I%20am%20interested%20in%20admitting%20my%20child%20at%20Saptibari%20Child%20Heaven%20Academy" class="cta-btn primary">💬 Inquire on WhatsApp</a>
+                    <a href="tel:+919876543210" class="cta-btn secondary">📞 Call for Details</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>🎓 About Us</h4>
+                    <p><strong>Saptibari Child Heaven Academy</strong> is a community-rooted early childhood education center established in 2016, serving nursery and kindergarten students in Saptibari, Jalpaiguri.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>📚 Programs</h4>
+                    <p>• Nursery Education</p>
+                    <p>• Lower Kindergarten</p>
+                    <p>• Upper Kindergarten</p>
+                    <p>• Holistic Development</p>
+                </div>
+
+                <div class="footer-section">
+                    <h4>📍 Location</h4>
+                    <p>Uttar Saptibari<br>Jalpaiguri, West Bengal</p>
+                    <p><a href="tel:+919876543210">📞 +91 98765 43210</a></p>
+                    <p><a href="https://wa.me/919876543210">💬 WhatsApp: +91 98765 43210</a></p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Saptibari Child Heaven Academy. Established 2016. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.85rem;">Committed to providing quality early childhood education to children in Saptibari and nearby communities.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
